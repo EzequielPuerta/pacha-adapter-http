@@ -1,0 +1,26 @@
+#!/bin/sh
+# Checks the staged files like CI does. To fix what it finds: pnpm format
+bin=./node_modules/.bin
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+# [id] in a route name is a glob to prettier and eslint: escape it
+escaped() { printf '%s\n' "$1" | sed 's/[][]/\\&/g'; }
+
+code=$(printf '%s\n' "$staged" | grep -E '\.(ts|js|svelte)$')
+other=$(printf '%s\n' "$staged" | grep -E '\.(json|css|yml)$')
+
+if [ -n "$code$other" ]; then
+	echo "Checking format and lint of the staged files"
+	files=$(escaped "$code
+$other" | grep -v '^$')
+	if ! printf '%s\n' "$files" | xargs -d '\n' $bin/prettier --check --ignore-unknown --log-level warn; then
+		echo "Not formatted. Run: pnpm format"
+		exit 1
+	fi
+	if [ -n "$code" ]; then
+		if ! escaped "$code" | xargs -d '\n' $bin/eslint --no-warn-ignored; then
+			echo "Lint errors. Run: pnpm lint"
+			exit 1
+		fi
+	fi
+fi

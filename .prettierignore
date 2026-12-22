@@ -1,0 +1,9 @@
+# Package managers
+package-lock.json
+pnpm-lock.yaml
+
+# Markdown has its own linter, and docs/messages.md is generated and compared byte for byte
+*.md
+
+# Generated and vendored
+/reference/
