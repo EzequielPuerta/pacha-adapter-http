@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@pacha-cms/adapter-sqlite@0.1.0'
+  - '@pacha-cms/core@0.1.0'

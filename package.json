@@ -1,0 +1,66 @@
+{
+	"name": "@pacha-cms/adapter-http",
+	"version": "0.1.0",
+	"description": "Collections over HTTP for pacha: a collection adapter whose database is another service, plus the server side to expose your own, and a FastAPI reference.",
+	"license": "MIT",
+	"author": "Ezequiel Puerta",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/EzequielPuerta/pacha-adapter-http.git"
+	},
+	"homepage": "https://github.com/EzequielPuerta/pacha-adapter-http#readme",
+	"bugs": {
+		"url": "https://github.com/EzequielPuerta/pacha-adapter-http/issues"
+	},
+	"keywords": [
+		"http",
+		"rest",
+		"collections",
+		"fastapi",
+		"pacha"
+	],
+	"packageManager": "pnpm@11.25.0",
+	"type": "module",
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json && publint",
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test": "vitest run",
+		"test:fastapi": "PACHA_TEST_FASTAPI=spawn vitest run tests/fastapi.test.ts",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+	},
+	"files": [
+		"dist",
+		"reference"
+	],
+	"sideEffects": false,
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./serve": {
+			"types": "./dist/serve.d.ts",
+			"default": "./dist/serve.js"
+		}
+	},
+	"peerDependencies": {
+		"@pacha-cms/core": "^0.1.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^22",
+		"eslint": "^10.4.1",
+		"eslint-config-prettier": "^10.1.8",
+		"globals": "^17.6.0",
+		"@pacha-cms/core": "^0.1.0",
+		"@pacha-cms/adapter-sqlite": "^0.1.0",
+		"prettier": "^3.8.3",
+		"publint": "^0.3.21",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.60.1",
+		"vitest": "^4.1.8"
+	}
+}
