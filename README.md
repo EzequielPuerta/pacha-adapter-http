@@ -118,6 +118,7 @@ Version 1. Everything is JSON, and dates travel as ISO 8601 text with millisecon
 | `409` `{ error: 'unique' }` | A unique index, or an existing id on insert | `UniqueViolationError` |
 | `422` `{ error: 'schema', message }` | The entity or the query does not fit the declared schema | `SchemaError` |
 | `404` `{ error: 'unknown-collection' }` | Not declared (the service restarted): the client declares it again and retries once | |
+| `500` `{ error: 'storage', message: 'Internal server error' }` | The storage threw something unexpected. The reason never leaves the server: `serveCollections` hands it to `onError` (`console.error` by default) | `StorageError` |
 | `401`, `403`, `5xx`, a network failure, a timeout | The service failed | `StorageError`, with the `HttpError` or the network error as `cause` |
 
 ## Limits, on purpose

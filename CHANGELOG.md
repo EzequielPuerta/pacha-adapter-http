@@ -7,4 +7,4 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - **Collections over HTTP:** an adapter whose database is another service.
-- **`@pacha-cms/adapter-http/serve`**, the server side to expose your own collections over HTTP, and a FastAPI reference implementation (`reference/`).
+- **`@pacha-cms/adapter-http/serve`**, the server side to expose your own collections over HTTP, and a FastAPI reference implementation (`reference/`). An unexpected storage failure is a generic `500` to the client; the reason goes to the `onError` option (`console.error` by default).

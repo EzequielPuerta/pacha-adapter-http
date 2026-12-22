@@ -6,6 +6,7 @@ import {
 } from '@pacha-cms/core/collections';
 import type { Collection, CollectionFactory, EntitySchema } from '@pacha-cms/core/collections';
 import { entityFromWire, entityToWire, schemaFromWire, whereFromWire } from './protocol.js';
+import { trimTrailingSlashes } from './paths.js';
 import type { WireDeclaration, WireEntity, WireQuery } from './protocol.js';
 
 export interface ServeOptions {
@@ -13,6 +14,8 @@ export interface ServeOptions {
 	basePath?: string;
 	/** Say who may use it. Return `false` for a 401 (or throw a `Response` of your own). Without it the endpoint is open: do not expose it that way. */
 	authorize?: (request: Request) => boolean | Promise<boolean>;
+	/** Called with whatever the storage threw that is not a failure of the request itself, so you can log it: the client only gets a generic 500, never the message. @default console.error */
+	onError?: (error: unknown, request: Request) => void;
 }
 
 const NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -34,7 +37,7 @@ export function serveCollections(
 	collections: CollectionFactory,
 	options: ServeOptions = {}
 ): (request: Request) => Promise<Response> {
-	const base = (options.basePath ?? '').replace(/\/+$/, '');
+	const base = trimTrailingSlashes(options.basePath ?? '');
 	const declared = new Map<
 		string,
 		{ collection: Collection<{ id: string }>; schema: EntitySchema; key: string }
@@ -148,10 +151,8 @@ export function serveCollections(
 				return json(422, { error: 'schema', message: error.message });
 			if (error instanceof BadRequest)
 				return json(400, { error: 'bad-request', message: error.message });
-			return json(500, {
-				error: 'storage',
-				message: error instanceof Error ? error.message : String(error)
-			});
+			(options.onError ?? ((reason) => console.error(reason)))(error, request);
+			return json(500, { error: 'storage', message: 'Internal server error' });
 		}
 	};
 }

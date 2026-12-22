@@ -1,3 +1,4 @@
+import { trimTrailingSlashes } from './paths.js';
 import {
 	BaseCollection,
 	parseWhere,
@@ -71,7 +72,7 @@ export class HttpCollection<T extends { id: string }> extends BaseCollection<T> 
 			timeoutMs: 10_000,
 			fetch: (url, init) => fetch(url, init),
 			...connection,
-			baseUrl: connection.baseUrl.replace(/\/+$/, '')
+			baseUrl: trimTrailingSlashes(connection.baseUrl)
 		};
 		this.#path = `${this.#connection.baseUrl}/${name}`;
 		// What leaves is the schema as stored: the key under the name the host chose, which the service is told.

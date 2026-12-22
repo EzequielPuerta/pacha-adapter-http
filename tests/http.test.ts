@@ -352,7 +352,7 @@ describe('the server side', () => {
 		expect(await response.json()).toMatchObject({ error: 'unknown-collection' });
 	});
 
-	it('reports a failure of its own database as a 500 with the reason', async () => {
+	it('reports a failure of its own database as a 500 without the reason, and hands the reason to onError', async () => {
 		const failing: CollectionFactory = (name, options) => {
 			const real = memoryCollections()(name, options);
 			return new Proxy(real, {
@@ -362,11 +362,13 @@ describe('the server side', () => {
 						: Reflect.get(t, p)
 			});
 		};
-		const handler = serveCollections(failing);
+		const seen: unknown[] = [];
+		const handler = serveCollections(failing, { onError: (error) => seen.push(error) });
 		await send(handler, 'PUT', '/items', declaration);
 		const response = await send(handler, 'GET', '/items/a');
 		expect(response.status).toBe(500);
-		expect(await response.json()).toEqual({ error: 'storage', message: 'the database is on fire' });
+		expect(await response.json()).toEqual({ error: 'storage', message: 'Internal server error' });
+		expect(seen).toEqual([new Error('the database is on fire')]);
 	});
 });
 
