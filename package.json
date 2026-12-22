@@ -1,6 +1,6 @@
 {
 	"name": "@pacha-cms/adapter-http",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Collections over HTTP for pacha: a collection adapter whose database is another service, plus the server side to expose your own, and a FastAPI reference.",
 	"license": "MIT",
 	"author": "Ezequiel Puerta",
@@ -35,14 +35,17 @@
 		"reference"
 	],
 	"sideEffects": false,
+	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js",
 			"default": "./dist/index.js"
 		},
 		"./serve": {
 			"types": "./dist/serve.d.ts",
+			"svelte": "./dist/serve.js",
 			"default": "./dist/serve.js"
 		}
 	},
