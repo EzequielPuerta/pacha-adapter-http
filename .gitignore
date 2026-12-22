@@ -1,0 +1,8 @@
+node_modules
+dist
+.svelte-kit
+*.tgz
+.env
+coverage
+test-results
+build
